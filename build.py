@@ -41,7 +41,7 @@ def head(p, title, desc, active="", canon=""):
 <body>
 <script>document.documentElement.classList.add("js")</script>
 <a class="skip" href="#inhalt">Zum Inhalt springen</a>
-<p class="draft">Entwurf v24 · Alle Namen, Adressen, Zeiten und Beträge sind Platzhalter.</p>
+<p class="draft">Entwurf v25 · Alle Namen, Adressen, Zeiten und Beträge sind Platzhalter.</p>
 <aside class="util" aria-label="Praxisinfo"><div class="wrap">
   <span class="status"><span class="dot" aria-hidden="true"></span><span id="open-status">Öffnungszeiten</span></span>
   <a class="u-nf" href="{p}notfall.html">Notfall</a>
@@ -87,6 +87,7 @@ def foot(p):
 <nav class="actionbar" aria-label="Schnellzugriff">
   <a href="{p}besuch.html#termin">Termin</a><a class="ab-call" href="tel:+496900000000">Anrufen</a><a class="ab-nd" href="{p}notfall.html#notdienst">Notdienst</a><a href="{p}besuch.html#anfahrt">Anfahrt</a><a href="{p}notfall.html">Notfall</a>
 </nav>
+<script src="{p}js/vendor/lenis.min.js"></script>
 <script src="{p}js/site.js"></script>
 </body>
 </html>

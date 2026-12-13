@@ -1,6 +1,6 @@
 import asyncio,json
 from playwright.async_api import async_playwright
-U="file:///home/claude/website/v5/index.html";O="/home/claude/website/w719/c/"
+U="file:///home/claude/zahnstudio-website/index.html";O="/home/claude/website/w719/c/"
 import os;os.makedirs(O,exist_ok=True)
 JS="""()=>{const L=c=>{const m=c.match(/\\d+(\\.\\d+)?/g).map(Number);const f=v=>(v/=255)<=.03928?v/12.92:((v+.055)/1.055)**2.4;return .2126*f(m[0])+.7152*f(m[1])+.0722*f(m[2])};
 const cr=(a,b)=>{const x=L(a),y=L(b);return (Math.max(x,y)+.05)/(Math.min(x,y)+.05)};

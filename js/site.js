@@ -48,8 +48,23 @@
     else{try{sessionStorage.setItem('zs-intro','1')}catch(e){}
       intro.classList.add('run');const ib=intro.querySelector('.intro-mm b'),t0=performance.now(),D=1150;
       const tk=n=>{const q=Math.min(1,(n-t0)/D);ib.textContent=Math.round(20*(1-q*q*(3-2*q)));if(q<1&&intro.isConnected)requestAnimationFrame(tk)};requestAnimationFrame(tk);
-      const done=()=>{if(intro.classList.contains('out'))return;intro.classList.add('out');setTimeout(()=>intro.remove(),800)};
+      const ht=document.querySelector('.hero-tooth');const flyOK=ht&&getComputedStyle(ht).display!=='none';
+      if(flyOK)document.documentElement.classList.add('ht-wait');
+      const land=()=>{ // v25: Der Lade-Zahn fliegt an seinen Platz im Hero (FLIP), statt zu verschwinden
+        const it=intro.querySelector('.intro-tooth');if(!flyOK||!it){document.documentElement.classList.remove('ht-wait');return}
+        const a=it.querySelectorAll('path')[1].getBoundingClientRect(),b=ht.querySelector('.ht-line').getBoundingClientRect();
+        const r0=it.getBoundingClientRect();const c=it.cloneNode(true);c.classList.remove('intro-tooth');c.classList.add('intro-fly');it.style.visibility='hidden';c.style.cssText=`position:fixed;left:${it.getBoundingClientRect().left}px;top:${it.getBoundingClientRect().top}px;width:${it.getBoundingClientRect().width}px;margin:0;z-index:201;animation:none;transform-origin:0 0`;
+        document.body.appendChild(c);const s=b.width/a.width,dx=b.left-(a.left-it.getBoundingClientRect().left)*s-it.getBoundingClientRect().left,dy=b.top-(a.top-it.getBoundingClientRect().top)*s-it.getBoundingClientRect().top;
+        const E='cubic-bezier(.77,0,.175,1)',T=900;
+        c.animate([{transform:'none'},{transform:`translate(${dx}px,${dy}px) scale(${s})`}],{duration:T,easing:E,fill:'forwards'});
+        c.querySelectorAll('path')[1].animate([{stroke:'#F2EFE8'},{stroke:'#1F1E1C'}],{duration:T,easing:E,fill:'forwards'});
+        c.querySelector('.ip').animate([{fill:'#7A3B2E'},{fill:'#8C4A3E'}],{duration:T,easing:E,fill:'forwards'});
+        setTimeout(()=>{document.documentElement.classList.remove('ht-wait');document.documentElement.classList.add('ht-landed');c.remove()},T+20)};
+      const done=()=>{if(intro.classList.contains('out'))return;intro.classList.add('out');land();setTimeout(()=>intro.remove(),800)};
       setTimeout(done,1550);intro.addEventListener('click',done);['keydown','wheel','touchstart'].forEach(e=>addEventListener(e,done,{once:true,passive:true}))}}
+  // v25: ruhiges Scrollen (Lenis) nur mit Maus/Trackpad und ohne reduzierte Bewegung
+  if(window.Lenis&&!matchMedia('(prefers-reduced-motion: reduce)').matches&&matchMedia('(pointer:fine)').matches){
+    const lenis=new Lenis({lerp:.12,anchors:true,autoRaf:true});window.zsLenis=lenis;}
   // Tiefenfahrt (W7.19c): Farbe und Zustand als Funktion der Scrollposition, in beide Richtungen gleich
   const sec=document.querySelector('.layers');
   if(sec){

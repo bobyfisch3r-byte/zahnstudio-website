@@ -1224,3 +1224,22 @@ html.js .surface .tooth-out{display:block}
 @media (max-width:760px){html.js .layers .surface .tooth-out{display:none}}
 @media (max-width:640px){.hero{display:block}.hero-tooth{display:none}}
 @media (max-width:760px){body{padding-bottom:0}footer{padding-bottom:calc(72px + env(safe-area-inset-bottom))}}
+/* v25: Lade-Zahn landet im Hero; Seitenübergänge */
+html.ht-wait .hero-tooth{visibility:hidden}
+html.ht-landed .ht-line{animation:none;stroke-dashoffset:0}
+html.ht-landed .ht-pulp{animation:none;opacity:1}
+.intro-fly path{fill:none;stroke-width:1.5;vector-effect:non-scaling-stroke}
+.intro-fly .ip{stroke:none}
+html.lenis,html.lenis body{height:auto}
+.lenis.lenis-smooth{scroll-behavior:auto!important}
+.lenis.lenis-stopped{overflow:hidden}
+@media (prefers-reduced-motion:no-preference){
+  @view-transition{navigation:auto}
+  header.top{view-transition-name:kopf}
+  ::view-transition-old(root){animation:vt-out .32s cubic-bezier(.77,0,.175,1) both}
+  ::view-transition-new(root){animation:vt-in .48s cubic-bezier(.23,1,.32,1) .08s both}
+  ::view-transition-group(kopf){animation-duration:0s}
+}
+@keyframes vt-out{to{opacity:0;translate:0 -12px}}
+@keyframes vt-in{from{opacity:0;translate:0 16px}}
+.intro-fly path{stroke:#F2EFE8}.intro-fly .ip{fill:#7A3B2E}
